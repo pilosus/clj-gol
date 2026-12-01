@@ -24,11 +24,12 @@ when passing in a path to a seed file!):
         :color-live :green \
         :color-dead :white
 
-Run the project directly, via `:main-opts` (`-m org.pilosus.clj-gol`):
+Run the project directly, via `:main-opts` (`-m gol.main`):
 
     $ clojure -M:run-m
 
-Run the project, overriding the name to be greeted:
+Run the project, overriding gameplay options positionally (seed,
+delay, live color, dead color):
 
     $ clojure -M:run-m resources/seeds/infinite.txt 100 green white
 
@@ -59,7 +60,7 @@ Run the project's CI pipeline and build an uberjar:
 
 Run that uberjar:
 
-    $ java -jar target/org.pilosus/clj-gol-0.1.0-SNAPSHOT.jar
+    $ java -jar target/org.pilosus/clj-gol-0.1.1-SNAPSHOT.jar
 
 ## License
 

@@ -3,8 +3,8 @@
   (:require [clojure.tools.build.api :as b]))
 
 (def lib 'org.pilosus/clj-gol)
-(def version "0.1.0-SNAPSHOT")
-(def main 'org.pilosus.clj-gol)
+(def version "0.1.1-SNAPSHOT")
+(def main 'gol.main)
 (def class-dir "target/classes")
 
 (defn test "Run all the tests." [opts]

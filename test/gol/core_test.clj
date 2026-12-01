@@ -1,6 +1,6 @@
-(ns org.pilosus.clj-gol-test
+(ns gol.core-test
   (:require [clojure.test :refer [deftest is testing]]
-            [org.pilosus.clj-gol :as gol]))
+            [gol.core :as core]))
 
 (def params-count-neighbours
   [[[[0 0 0]
@@ -28,7 +28,7 @@
   (testing "Count neighbours according to the Game of Life rules\n"
     (doseq [[board [row col] expected description] params-count-neighbours]
       (testing description
-        (is (= expected (gol/count-neighbours board row col)))))))
+        (is (= expected (core/count-neighbours board row col)))))))
 
 (def params-evolve-board
   [[[[0 0 0 0 0 0]
@@ -73,4 +73,4 @@
   (testing "Evolve board\n"
     (doseq [[board expected description] params-evolve-board]
       (testing description
-        (is (= expected (gol/evolve-board board)))))))
+        (is (= expected (core/evolve-board board)))))))
