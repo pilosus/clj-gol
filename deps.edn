@@ -1,14 +1,13 @@
 {:paths ["src" "resources"]
- :deps {org.clojure/clojure {:mvn/version "1.11.1"}}
+ :deps {org.clojure/clojure {:mvn/version "1.12.7"}}
  :aliases
  {;;clj -M:run-m
-  :run-m {:main-opts ["-m" "org.pilosus.clj-gol"]
-          :exec-fn org.pilosus.clj-gol/-main}
+  :run-m {:main-opts ["-m" "gol.main"]}
   ;; clj -X:run-x
   ;; clj -X:run-x :key1 val1 :key2 val2
-  :run-x {:ns-default org.pilosus.clj-gol
+  :run-x {:ns-default gol.main
           :exec-fn run-game
-          :exec-args {:delay 333}}
+          :exec-args {:delay 100}}
   ;; clojure -T:build [test|ci]
   :build {:deps {io.github.clojure/tools.build
                  {:git/tag "v0.9.2" :git/sha "fe6b140"}}
