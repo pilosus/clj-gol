@@ -16,7 +16,7 @@
     (tui/clear-screen)
     (tui/print-board board color-live color-dead)
     (Thread/sleep delay)
-    (let [next-generation (core/evolve-board board)]
+    (let [next-generation (core/evolve board)]
       (recur next-generation))))
 
 ;; Entrypoint

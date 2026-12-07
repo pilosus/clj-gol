@@ -35,9 +35,18 @@
   (let [formatted-row (map #(format-cell % color-live color-dead) row)]
     (string/join " " formatted-row)))
 
+(defn sparse-board->full
+  [{:keys [board height width]}]
+  (let [full-board (for [row (range height)]
+           (for [col (range width)
+                 :let [v (if (contains? board [row col]) 1 0)]]
+             v))]
+    full-board))
+
 (defn print-board
   "Print board"
   [board color-live color-dead]
-  (let [rows (map #(format-row % color-live color-dead) board)
+  (let [full-board (sparse-board->full board)
+        rows (map #(format-row % color-live color-dead) full-board)
         result (string/join "\n" rows)]
     (println result)))
