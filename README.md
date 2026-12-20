@@ -1,7 +1,6 @@
 # org.pilosus/clj-gol
 
 Conway's Game of Life: simple, terminal based implementation in Clojure.
-See original Python implementation [here](https://github.com/pilosus/gol).
 
 ![screencast](https://blog.pilosus.org/images/gol.webp)
 
@@ -14,21 +13,26 @@ Download from https://github.com/pilosus/clj-gol
 Run the project directly, via `:exec-fn` with sensible defaults for
 randomly generated board:
 
-    $ clojure -X:run
-
+```shell
+clojure -X:run
+```
 
 Pass game options explicitly:
 
-    $ clojure -X:run :random true :height 40 :width 40 :density 0.5 \
-      :color-live :yellow :color-dead :black
+```shell
+clojure -X:run :random true :height 40 :width 40 :density 0.5 \
+    :color-live :yellow :color-dead :black
+```
 
 
 Use a seed file to initialise the game (mind the quotation marks!):
 
-    $ clojure -X:run :seed '"resources/seeds/basic.txt"' \
-        :delay 100 \
-        :color-live :green \
-        :color-dead :white
+```shell
+clojure -X:run :seed '"resources/seeds/basic.txt"' \
+    :delay 100 \
+    :color-live :green \
+    :color-dead :white
+```
 
 
 ## Options
@@ -58,18 +62,24 @@ dead cells respectively. Can be on of the following values: `:black`,
 
 Run the project's tests:
 
-    $ clojure -T:build test
+```shell
+clojure -T:build test
+```
 
 Run the project's CI pipeline and build an uberjar:
 
-    $ clojure -T:build ci
+```shell
+clojure -T:build ci
+```
 
 Run that uberjar:
 
-    $ java -jar target/org.pilosus/clj-gol-0.1.1-SNAPSHOT.jar
+```shell
+java -jar target/org.pilosus/clj-gol-0.1.1-SNAPSHOT.jar
+```
 
 ## License
 
-Copyright © 2023 Vitaly Samigullin
+Copyright (c) 2023-2027 Vitaly Samigullin
 
 See [LICENSE](https://github.com/pilosus/clj-gol/tree/main/LICENSE)
