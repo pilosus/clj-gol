@@ -52,7 +52,15 @@
     {:board #{[1 2] [2 2] [3 2]},
      :height 5,
      :width 5}
-    "Blinker"]])
+    "Blinker"]
+   [{:board #{[0 1] [0 2] [0 3]}
+     :height 4
+     :width 6}
+    {:board #{[3 2] [0 2] [1 2]}
+     :height 4
+     :width 6}
+    "Blinker wrapping around a rectangular board"]
+   ])
 
 (deftest test-evolve
   (testing "Evolve the board"

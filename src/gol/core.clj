@@ -11,10 +11,10 @@
 (defn evolve
   [{:keys [board height width]}]
   (let [neighbours (frequencies
-                    (for [[x y] board
-                          [dx dy] neighbour-offsets]
-                      [(mod (+ x dx) width)
-                       (mod (+ y dy) height)]))]
+                    (for [[row col] board
+                          [d-row d-col] neighbour-offsets]
+                      [(mod (+ row d-row) height)
+                       (mod (+ col d-col) width)]))]
     {:board
      (into #{}
            (for [[cell n] neighbours
