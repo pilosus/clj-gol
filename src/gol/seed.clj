@@ -37,3 +37,17 @@
     {:board (->sparse-board board)
      :height (count board)
      :width (count (first board))}))
+
+
+(defn random-board
+  "Generate a random sparse board of given size and density"
+  [height width density]
+  {:pre [(pos-int? height)
+         (pos-int? width)
+         (<= 0.0 density 1.0)]}
+  {:board (into #{} (for [row (range height)
+                          col (range width)
+                          :when (< (rand) density)]
+                      [row col]))
+   :height height
+   :width width})

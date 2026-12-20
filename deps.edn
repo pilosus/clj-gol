@@ -1,11 +1,9 @@
 {:paths ["src" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.12.7"}}
  :aliases
- {;;clj -M:run-m
-  :run-m {:main-opts ["-m" "gol.main"]}
-  ;; clj -X:run-x
-  ;; clj -X:run-x :key1 val1 :key2 val2
-  :run-x {:ns-default gol.main
+ {;; clj -X:run
+  ;; clj -X:run :key1 val1 :key2 val2
+  :run {:ns-default gol.main
           :exec-fn run-game
           :exec-args {:delay 100}}
   ;; clojure -T:build [test|ci]
