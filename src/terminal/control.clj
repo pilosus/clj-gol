@@ -73,6 +73,7 @@
   "Cursor Position (CUP): move cursor to the given position.
    NB! xterm positions are 1-based with the default one being [1, 1]"
   [row col]
+  {:pre [(pos-int? row) (pos-int? col)]}
   (str csi row ";" col "H"))
 
 (defn show-cursor
@@ -90,6 +91,7 @@
 (defn clear-screen
   "Erase in Display (ED)"
   ([mode]
+   {:pre [(contains? erase-in-display-modes mode)]}
    (str csi (mode erase-in-display-modes) "J"))
   ([]
    (clear-screen :all)))
@@ -97,6 +99,7 @@
 (defn clear-line
   "Erase in Line (EL): clear the line"
   ([mode]
+   {:pre [(contains? erase-in-line-modes mode)]}
    (str csi (mode erase-in-line-modes) "K"))
   ([]
    (clear-line :all)))
@@ -123,6 +126,7 @@
 (defn foreground
   "Set foreground color"
   ([color]
+   {:pre [(contains? foreground-colors color)]}
    (str csi (color foreground-colors) "m"))
   ([]
    (foreground :default)))
@@ -130,6 +134,7 @@
 (defn background
   "Set background color"
   ([color]
+   {:pre [(contains? background-colors color)]}
    (str csi (color background-colors) "m"))
   ([]
    (background :default)))
@@ -137,11 +142,13 @@
 (defn enable-style
   "Set style"
   [style]
+  {:pre [(contains? style-enable-codes style)]}
   (str csi (style style-enable-codes) "m"))
 
 (defn disable-style
   "Reset style"
   [style]
+  {:pre [(contains? style-disable-codes style)]}
   (str csi (style style-disable-codes) "m"))
 
 (defn reset-style
