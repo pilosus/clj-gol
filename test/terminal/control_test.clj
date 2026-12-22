@@ -12,8 +12,8 @@
   (testing "Clear screen"
     (doseq [[mode expected description] params-clear-screen]
       (testing description
-        (is (= (control/clear-screen mode)
-             expected))))))
+        (is (= expected
+               (control/clear-screen mode)))))))
 
 (def params-clear-line
   [[:right "\u001b[0K" "Erase to right"]
@@ -24,28 +24,28 @@
   (testing "Clear line"
     (doseq [[mode expected description] params-clear-line]
       (testing description
-        (is (= (control/clear-line mode)
-               expected))))))
+        (is (= expected
+               (control/clear-line mode)))))))
 
 (deftest test-show-cursor
   (testing "Show cursor"
-    (is (= (control/show-cursor)
-           "\u001b[?25h"))))
+    (is (= "\u001b[?25h"
+           (control/show-cursor)))))
 
 (deftest test-hide-cursor
   (testing "Hide cursor"
-    (is (= (control/hide-cursor)
-           "\u001b[?25l"))))
+    (is (= "\u001b[?25l"
+           (control/hide-cursor)))))
 
 (deftest test-alternate-screen-buffer
   (testing "Alternate screen buffer"
-    (is (= (control/alternate-screen-buffer)
-           "\u001b[?1049h"))))
+    (is (= "\u001b[?1049h"
+           (control/alternate-screen-buffer)))))
 
 (deftest test-normal-screen-buffer
   (testing "Normal screen buffer"
-    (is (= (control/normal-screen-buffer)
-           "\u001b[?1049l"))))
+    (is (= "\u001b[?1049l"
+           (control/normal-screen-buffer)))))
 
 (def params-foreground
   [[:black "\u001b[30m" "Black"]
@@ -62,8 +62,8 @@
   (testing "Set foreground color"
     (doseq [[color expected description] params-foreground]
       (testing description
-        (is (= (control/foreground color)
-               expected))
+        (is (= expected
+               (control/foreground color)))
         (control/reset-style)))))
 
 (def params-background
@@ -81,8 +81,8 @@
   (testing "Set background color"
     (doseq [[color expected description] params-background]
       (testing description
-        (is (= (control/background color)
-               expected))
+        (is (= expected
+               (control/background color)))
         (control/reset-style)))))
 
 (def params-enable-style
@@ -99,8 +99,8 @@
   (testing "Set style"
     (doseq [[color expected description] params-enable-style]
       (testing description
-        (is (= (control/enable-style color)
-               expected))
+        (is (= expected
+               (control/enable-style color)))
         (control/reset-style)))))
 
 (def params-disable-style
@@ -117,14 +117,14 @@
   (testing "Reset style"
     (doseq [[color expected description] params-disable-style]
       (testing description
-        (is (= (control/disable-style color)
-               expected))
+        (is (= expected
+               (control/disable-style color)))
         (control/reset-style)))))
 
 (deftest test-reset-style
   (testing "Reset style"
-    (is (= (control/reset-style)
-           "\u001b[0m"))))
+    (is (= "\u001b[0m"
+           (control/reset-style)))))
 
 (def params-sgr
   [[[31] "\u001b[31m" "1 element"]
@@ -135,6 +135,6 @@
   (testing "Compose styles"
     (doseq [[params expected description] params-sgr]
       (testing description
-        (is (= (apply control/sgr params)
-               expected))
+        (is (= expected
+               (apply control/sgr params)))
         (control/reset-style)))))

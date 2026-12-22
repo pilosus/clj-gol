@@ -31,4 +31,4 @@
   "Run the game"
   [& args]
   (run-game
-   (apply hash-map (map edn/read-string))))
+   (apply hash-map (map edn/read-string args))))

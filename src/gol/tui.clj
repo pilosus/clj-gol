@@ -40,7 +40,7 @@
 ;; Entry point
 
 (defn render-frame
-  "Compose complete frame and render to stdout"
+  "Compose a complete frame for terminal output"
   [board color-live color-dead]
   (str
    (control/clear-screen)

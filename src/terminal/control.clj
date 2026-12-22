@@ -78,12 +78,12 @@
 (defn show-cursor
   "Show cursor (DECTCEM) with Private Mode Set (DECSET)"
   []
-  (str csi "?" 2 5 "h"))
+  (str csi "?" 25 "h"))
 
 (defn hide-cursor
   "Hide cursor (DECTCEM) with Private Mode Reset (DECRSTT)"
   []
-  (str csi "?" 2 5 "l"))
+  (str csi "?" 25 "l"))
 
 ;; Erasing
 
@@ -111,7 +111,7 @@
   Alternate Screen Buffer is exactly as large as the display. When
   active it doesn't allow to scroll back."
   []
-  (str csi "?" 1 0 4 9 "h"))
+  (str csi "?" 1049 "h"))
 
 (defn normal-screen-buffer
   "Use Normal Screen Buffer and restore cursor"

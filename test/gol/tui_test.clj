@@ -17,8 +17,8 @@
   (testing "Generate a full board"
     (doseq [[board expected description] params->full-board]
       (testing description
-        (is (= (tui/->full-board board)
-               expected))))))
+        (is (= expected
+               (tui/->full-board board)))))))
 
 (def params-render-frame
   [
@@ -45,5 +45,5 @@
              expected
              description] params-render-frame]
       (testing description
-        (is (= (tui/render-frame board color-live color-dead)
-               expected))))))
+        (is (= expected
+               (tui/render-frame board color-live color-dead)))))))
