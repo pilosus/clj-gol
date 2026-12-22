@@ -20,8 +20,8 @@
                         (seed/random-board height width density)
                         (seed/file->board seed))]
     (loop [board initial-board]
-      (tui/clear-screen)
-      (tui/print-board board color-live color-dead)
+      (print (tui/render-frame board color-live color-dead))
+      (flush)
       (Thread/sleep delay)
       (recur (core/evolve board)))))
 
